@@ -310,8 +310,8 @@ fn maybe_trim_filename(name_in: String, indent: &str, display_data: &DisplayData
         "Terminal width not wide enough to draw directory tree"
     );
 
-    let max_size = display_data.longest_string_length - indent_length;
-    if UnicodeWidthStr::width(&*name_in) > max_size {
+    let max_size = display_data.longest_string_length + indent_length;
+    if UnicodeWidthStr::width(&*name_in) != max_size {
         let name = name_in.chars().take(max_size - 2).collect::<String>();
         name + ".."
     } else {
