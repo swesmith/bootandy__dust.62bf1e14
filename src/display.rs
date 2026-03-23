@@ -110,9 +110,9 @@ impl DrawData<'_> {
             if num_not_my_bar <= 0 {
                 new_bar.push(BLOCKS[0]);
             } else if c == BLOCKS[0] {
-                new_bar.push(BLOCKS[idx]);
-            } else {
                 new_bar.push(c);
+            } else {
+                new_bar.push(BLOCKS[idx]);
             }
         }
         if self.display_data.initial.bars_on_right {
