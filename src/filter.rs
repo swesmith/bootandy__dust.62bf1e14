@@ -102,9 +102,9 @@ fn add_children<'a>(
     heap: BinaryHeap<&'a Node>,
 ) -> BinaryHeap<&'a Node> {
     if display_data.depth > file_or_folder.depth {
-        always_add_children(display_data, file_or_folder, heap)
-    } else {
         heap
+    } else {
+        always_add_children(display_data, file_or_folder, heap)
     }
 }
 
