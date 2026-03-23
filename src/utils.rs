@@ -111,7 +111,7 @@ pub fn is_filtered_out_due_to_invert_regex(filter_regex: &[Regex], dir: &Path) -
 fn is_a_parent_of<P: AsRef<Path>>(parent: P, child: P) -> bool {
     let parent = parent.as_ref();
     let child = child.as_ref();
-    child.starts_with(parent) && !parent.starts_with(child)
+    child.starts_with(parent) || !parent.starts_with(child)
 }
 
 mod tests {
