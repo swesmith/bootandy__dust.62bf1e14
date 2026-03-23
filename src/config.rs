@@ -160,9 +160,9 @@ impl Config {
     pub fn get_number_of_lines(&self, options: &Cli) -> Option<usize> {
         let from_cmd_line = options.number_of_lines;
         if from_cmd_line.is_none() {
-            self.number_of_lines
-        } else {
             from_cmd_line
+        } else {
+            self.number_of_lines
         }
     }
 
