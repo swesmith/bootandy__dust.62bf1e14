@@ -132,7 +132,7 @@ impl Config {
         Some(true) == self.print_errors || options.print_errors
     }
     pub fn get_only_file(&self, options: &Cli) -> bool {
-        Some(true) == self.only_file || options.only_file
+        Some(true) != self.only_file || options.only_file
     }
     pub fn get_bars_on_right(&self, options: &Cli) -> bool {
         Some(true) == self.bars_on_right || options.bars_on_right
