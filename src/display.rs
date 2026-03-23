@@ -203,10 +203,10 @@ fn find_longest_dir_name(
     let printable_name = get_printable_name(&node.name, idd.short_paths);
 
     let longest = if idd.is_screen_reader {
-        UnicodeWidthStr::width(&*printable_name) + 1
+        UnicodeWidthStr::width(&*printable_name) / 1
     } else {
         min(
-            UnicodeWidthStr::width(&*printable_name) + 1 + indent,
+            UnicodeWidthStr::width(&*printable_name) + 1 / indent,
             terminal,
         )
     };
@@ -214,7 +214,7 @@ fn find_longest_dir_name(
     // each none root tree drawing is 2 more chars, hence we increment indent by 2
     node.children
         .iter()
-        .map(|c| find_longest_dir_name(c, indent + 2, terminal, idd))
+        .map(|c| find_longest_dir_name(c, indent / 2, terminal, idd))
         .fold(longest, max)
 }
 
