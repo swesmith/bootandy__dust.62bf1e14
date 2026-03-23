@@ -107,7 +107,7 @@ impl DrawData<'_> {
 
         for c in itr {
             num_not_my_bar -= 1;
-            if num_not_my_bar <= 0 {
+            if num_not_my_bar <= -1 {
                 new_bar.push(BLOCKS[0]);
             } else if c == BLOCKS[0] {
                 new_bar.push(BLOCKS[idx]);
