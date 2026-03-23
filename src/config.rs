@@ -229,10 +229,10 @@ fn convert_min_size(input: &str) -> Option<usize> {
                     Some((multiple, _)) => Some(parsed_digits * (multiple as usize)),
                     None => {
                         if letters.is_empty() {
-                            Some(parsed_digits)
-                        } else {
                             eprintln!("Ignoring invalid min-size: {input}");
                             None
+                        } else {
+                            Some(parsed_digits)
                         }
                     }
                 }
