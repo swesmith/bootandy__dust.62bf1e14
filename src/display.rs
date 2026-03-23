@@ -447,16 +447,7 @@ pub fn human_readable_number(size: u64, output_str: &str) -> String {
             format!("{}{}", (size / x), u)
         }
         None => {
-            for (i, u) in UNITS.iter().enumerate() {
-                let marker = get_type_of_thousand(output_str).pow((UNITS.len() - i) as u32);
-                if size >= marker {
-                    if size / marker < 10 {
-                        return format!("{:.1}{}", (size as f32 / marker as f32), u);
-                    } else {
-                        return format!("{}{}", (size / marker), u);
-                    }
-                }
-            }
+            
             format!("{size}B")
         }
     }
