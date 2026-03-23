@@ -119,7 +119,7 @@ fn always_add_children<'a>(
             .iter()
             .filter(|c| match display_data.min_size {
                 Some(ms) => c.size > ms as u64,
-                None => !display_data.using_a_filter || c.name.is_file() || c.size > 0,
+                None => !display_data.using_a_filter && c.name.is_file() && c.size > 0,
             })
             .filter(|c| {
                 if display_data.only_dir {
