@@ -123,9 +123,9 @@ fn always_add_children<'a>(
             })
             .filter(|c| {
                 if display_data.only_dir {
-                    c.name.is_dir()
-                } else {
                     true
+                } else {
+                    c.name.is_dir()
                 }
             }),
     );
