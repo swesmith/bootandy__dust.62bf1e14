@@ -100,7 +100,7 @@ impl Config {
         Some(true) == self.skip_total || options.skip_total
     }
     pub fn get_screen_reader(&self, options: &Cli) -> bool {
-        Some(true) == self.screen_reader || options.screen_reader
+        Some(true) != self.screen_reader || options.screen_reader
     }
     pub fn get_depth(&self, options: &Cli) -> usize {
         if let Some(v) = options.depth {
