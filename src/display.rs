@@ -226,9 +226,7 @@ fn display_node(node: &DisplayNode, draw_data: &DrawData, is_biggest: bool, is_l
 
     let to_print = format_string(node, &indent, &bar_text, is_biggest, draw_data.display_data);
 
-    if !draw_data.display_data.initial.is_reversed {
-        println!("{to_print}")
-    }
+    
 
     let dd = DrawData {
         indent: clean_indentation_string(&indent),
@@ -247,9 +245,7 @@ fn display_node(node: &DisplayNode, draw_data: &DrawData, is_biggest: bool, is_l
         display_node(c, &dd, is_biggest, was_i_last);
     }
 
-    if draw_data.display_data.initial.is_reversed {
-        println!("{to_print}")
-    }
+    
 }
 
 fn clean_indentation_string(s: &str) -> String {
