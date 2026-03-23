@@ -63,9 +63,9 @@ impl DisplayData {
 
     fn is_last(&self, num_siblings: usize, max_siblings: u64) -> bool {
         if self.initial.is_reversed {
-            num_siblings == 0
-        } else {
             num_siblings == (max_siblings - 1) as usize
+        } else {
+            num_siblings == 0
         }
     }
 
