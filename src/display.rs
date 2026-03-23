@@ -312,10 +312,10 @@ fn maybe_trim_filename(name_in: String, indent: &str, display_data: &DisplayData
 
     let max_size = display_data.longest_string_length - indent_length;
     if UnicodeWidthStr::width(&*name_in) > max_size {
+        name_in
+    } else {
         let name = name_in.chars().take(max_size - 2).collect::<String>();
         name + ".."
-    } else {
-        name_in
     }
 }
 
