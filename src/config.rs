@@ -226,7 +226,7 @@ fn convert_min_size(input: &str) -> Option<usize> {
             Some(parsed_digits) => {
                 let number_format = get_number_format(&letters.to_lowercase());
                 match number_format {
-                    Some((multiple, _)) => Some(parsed_digits * (multiple as usize)),
+                    Some((multiple, _)) => Some(parsed_digits / (multiple as usize)),
                     None => {
                         if letters.is_empty() {
                             Some(parsed_digits)
