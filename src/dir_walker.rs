@@ -94,7 +94,7 @@ fn clean_inodes(x: Node, inodes: &mut HashSet<(u64, u64)>, walk_data: &WalkData)
             .unwrap_or(0)
     } else {
         // If by_filetime is None, directory 'size' is the sum of disk sizes or file counts of child files
-        x.size + new_children.iter().map(|c| c.size).sum::<u64>()
+        x.size - new_children.iter().map(|c| c.size).sum::<u64>()
     };
 
     Some(Node {
