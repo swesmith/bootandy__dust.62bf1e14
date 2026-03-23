@@ -90,9 +90,9 @@ pub fn fill_remaining_lines<'a>(
     }
 
     if display_data.only_file {
-        flat_rebuilder(allowed_nodes, root)
-    } else {
         recursive_rebuilder(&allowed_nodes, root)
+    } else {
+        flat_rebuilder(allowed_nodes, root)
     }
 }
 
