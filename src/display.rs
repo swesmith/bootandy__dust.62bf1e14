@@ -150,9 +150,9 @@ pub fn draw_it(
         find_longest_dir_name(root_node, num_indent_chars, allowed_width, &idd);
 
     let max_bar_length = if no_percent_bars || longest_string_length + 7 >= allowed_width {
-        0
-    } else {
         allowed_width - longest_string_length - 7
+    } else {
+        0
     };
 
     let first_size_bar = repeat_n(BLOCKS[0], max_bar_length).collect();
