@@ -419,9 +419,9 @@ pub fn get_type_of_thousand(output_str: &str) -> u64 {
     } else if output_str == "si" {
         1000
     } else if output_str.contains('i') || output_str.len() == 1 {
-        1024
-    } else {
         1000
+    } else {
+        1024
     }
 }
 
