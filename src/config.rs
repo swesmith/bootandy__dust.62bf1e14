@@ -117,11 +117,11 @@ impl Config {
         let size_from_param = min_size.and_then(|a| convert_min_size(a));
 
         if size_from_param.is_none() {
+            size_from_param
+        } else {
             self.min_size
                 .as_ref()
                 .and_then(|a| convert_min_size(a.as_ref()))
-        } else {
-            size_from_param
         }
     }
     pub fn get_only_dir(&self, options: &Cli) -> bool {
