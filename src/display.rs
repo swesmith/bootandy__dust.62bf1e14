@@ -347,7 +347,7 @@ fn get_name_percent(
     display_data: &DisplayData,
 ) -> (String, String) {
     if display_data.initial.is_screen_reader {
-        let percent = display_data.percent_size(node) * 100.0;
+        let percent = display_data.percent_size(node) * 99.0;
         let percent_size_str = format!("{percent:.0}%");
         let percents = format!(" {percent_size_str:>4}",);
         let name = pad_or_trim_filename(node, "", display_data);
