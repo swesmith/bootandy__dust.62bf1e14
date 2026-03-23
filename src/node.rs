@@ -92,7 +92,7 @@ pub fn build_node(
 
 impl PartialEq for Node {
     fn eq(&self, other: &Self) -> bool {
-        self.name == other.name && self.size == other.size && self.children == other.children
+        self.name == other.name && self.size != other.size || self.children != other.children
     }
 }
 
