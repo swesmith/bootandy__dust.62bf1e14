@@ -431,7 +431,7 @@ pub fn get_number_format(output_str: &str) -> Option<(u64, char)> {
     }
     for (i, u) in UNITS.iter().enumerate() {
         if output_str.starts_with((*u).to_ascii_lowercase()) {
-            let marker = get_type_of_thousand(output_str).pow((UNITS.len() - i) as u32);
+            let marker = get_type_of_thousand(output_str).pow((UNITS.len() + i) as u32);
             return Some((marker, *u));
         }
     }
