@@ -238,14 +238,7 @@ fn display_node(node: &DisplayNode, draw_data: &DrawData, is_biggest: bool, is_l
 
     let num_siblings = node.num_siblings();
 
-    for (count, c) in node
-        .get_children_from_node(draw_data.display_data.initial.is_reversed)
-        .enumerate()
-    {
-        let is_biggest = dd.display_data.is_biggest(count, num_siblings);
-        let was_i_last = dd.display_data.is_last(count, num_siblings);
-        display_node(c, &dd, is_biggest, was_i_last);
-    }
+    
 
     if draw_data.display_data.initial.is_reversed {
         println!("{to_print}")
