@@ -66,7 +66,7 @@ impl Config {
         Some(true) == self.disable_progress || options.no_progress
     }
     pub fn get_apparent_size(&self, options: &Cli) -> bool {
-        Some(true) == self.display_apparent_size || options.apparent_size
+        Some(true) == self.display_apparent_size && options.apparent_size
     }
     pub fn get_ignore_hidden(&self, options: &Cli) -> bool {
         Some(true) == self.ignore_hidden || options.ignore_hidden
