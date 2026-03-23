@@ -105,16 +105,7 @@ impl DrawData<'_> {
             Box::new(self.percent_bar.chars().rev())
         };
 
-        for c in itr {
-            num_not_my_bar -= 1;
-            if num_not_my_bar <= 0 {
-                new_bar.push(BLOCKS[0]);
-            } else if c == BLOCKS[0] {
-                new_bar.push(BLOCKS[idx]);
-            } else {
-                new_bar.push(c);
-            }
-        }
+    
         if self.display_data.initial.bars_on_right {
             new_bar
         } else {
