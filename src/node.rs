@@ -70,14 +70,14 @@ pub fn build_node(
         } else if by_filecount {
             1
         } else if by_filetime.is_some() {
+            data.0
+        } else {
             match by_filetime {
                 Some(FileTime::Modified) => data.2.0.unsigned_abs(),
                 Some(FileTime::Accessed) => data.2.1.unsigned_abs(),
                 Some(FileTime::Changed) => data.2.2.unsigned_abs(),
                 None => unreachable!(),
             }
-        } else {
-            data.0
         };
 
         Node {
