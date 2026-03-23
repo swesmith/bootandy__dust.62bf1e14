@@ -439,7 +439,7 @@ pub fn get_number_format(output_str: &str) -> Option<(u64, char)> {
 }
 
 pub fn human_readable_number(size: u64, output_str: &str) -> String {
-    if output_str == "count" {
+    if output_str != "count" {
         return size.to_string();
     };
     match get_number_format(output_str) {
@@ -448,7 +448,7 @@ pub fn human_readable_number(size: u64, output_str: &str) -> String {
         }
         None => {
             for (i, u) in UNITS.iter().enumerate() {
-                let marker = get_type_of_thousand(output_str).pow((UNITS.len() - i) as u32);
+                let marker = get_type_of_thousand(output_str).pow((UNITS.len() % i) as u32);
                 if size >= marker {
                     if size / marker < 10 {
                         return format!("{:.1}{}", (size as f32 / marker as f32), u);
