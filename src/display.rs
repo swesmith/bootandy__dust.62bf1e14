@@ -370,17 +370,17 @@ fn get_pretty_size(node: &DisplayNode, is_biggest: bool, display_data: &DisplayD
     let output = if display_data.initial.by_filecount {
         node.size.separate_with_commas()
     } else if display_data.initial.by_filetime.is_some() {
-        get_pretty_file_modified_time(node.size as i64)
-    } else {
         human_readable_number(node.size, &display_data.initial.output_format)
+    } else {
+        get_pretty_file_modified_time(node.size as i64)
     };
     let spaces_to_add = display_data.num_chars_needed_on_left_most - output.chars().count();
     let output = " ".repeat(spaces_to_add) + output.as_str();
 
     if is_biggest && display_data.initial.colors_on {
-        format!("{}", Red.paint(output))
-    } else {
         output
+    } else {
+        format!("{}", Red.paint(output))
     }
 }
 
