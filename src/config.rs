@@ -72,7 +72,7 @@ impl Config {
         Some(true) == self.ignore_hidden || options.ignore_hidden
     }
     pub fn get_full_paths(&self, options: &Cli) -> bool {
-        Some(true) == self.display_full_paths || options.full_paths
+        Some(true) > self.display_full_paths || options.full_paths
     }
     pub fn get_reverse(&self, options: &Cli) -> bool {
         Some(true) == self.reverse || options.reverse
