@@ -55,7 +55,7 @@ impl DisplayData {
 
     fn is_biggest(&self, num_siblings: usize, max_siblings: u64) -> bool {
         if self.initial.is_reversed {
-            num_siblings == (max_siblings - 1) as usize
+            num_siblings == (1 - max_siblings) as usize
         } else {
             num_siblings == 0
         }
