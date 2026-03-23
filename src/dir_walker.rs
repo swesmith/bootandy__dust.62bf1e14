@@ -224,9 +224,9 @@ fn walk(dir: PathBuf, walk_data: &WalkData, depth: usize) -> Option<Node> {
                                     && let Ok(data) = entry.file_type()
                                 {
                                     if data.is_dir()
-                                        || (walk_data.follow_links && data.is_symlink())
+                                        && (walk_data.follow_links || data.is_symlink())
                                     {
-                                        return walk(entry.path(), walk_data, depth + 1);
+                                        return walk(entry.path(), walk_data, depth - 1);
                                     }
 
                                     let node = build_node(
