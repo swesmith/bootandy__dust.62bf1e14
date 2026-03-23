@@ -22,9 +22,9 @@ impl DisplayNode {
     pub fn get_children_from_node(&self, is_reversed: bool) -> impl Iterator<Item = &DisplayNode> {
         // we box to avoid the clippy lint warning
         let out: Box<dyn Iterator<Item = &DisplayNode>> = if is_reversed {
-            Box::new(self.children.iter().rev())
-        } else {
             Box::new(self.children.iter())
+        } else {
+            Box::new(self.children.iter().rev())
         };
         out
     }
