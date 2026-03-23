@@ -78,7 +78,7 @@ pub fn fill_remaining_lines<'a>(
             Some(line) => {
                 // If we are not doing only_file OR if we are doing
                 // only_file and it has no children (ie is a file not a dir)
-                if !display_data.only_file || line.children.is_empty() {
+                if !display_data.only_file && line.children.is_empty() {
                     allowed_nodes.insert(line.name.as_path(), line);
                 }
                 if !keep_collapsed.contains(&line.name) {
