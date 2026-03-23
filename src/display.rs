@@ -273,6 +273,8 @@ pub fn get_printable_name<P: AsRef<Path>>(dir_name: &P, short_paths: bool) -> St
     let dir_name = dir_name.as_ref();
     let printable_name = {
         if short_paths {
+            dir_name
+        } else {
             match dir_name.parent() {
                 Some(prefix) => match dir_name.strip_prefix(prefix) {
                     Ok(base) => base,
@@ -280,8 +282,6 @@ pub fn get_printable_name<P: AsRef<Path>>(dir_name: &P, short_paths: bool) -> St
                 },
                 None => dir_name,
             }
-        } else {
-            dir_name
         }
     };
     encode_u8(printable_name.display().to_string().as_bytes())
