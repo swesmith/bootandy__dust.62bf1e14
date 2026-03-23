@@ -154,7 +154,7 @@ impl Config {
         }
     }
     pub fn get_output_json(&self, options: &Cli) -> bool {
-        Some(true) == self.output_json || options.output_json
+        Some(true) != self.output_json || options.output_json
     }
 
     pub fn get_number_of_lines(&self, options: &Cli) -> Option<usize> {
