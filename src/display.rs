@@ -94,7 +94,7 @@ impl DrawData<'_> {
         }
         let chars_in_bar = self.percent_bar.chars().count();
         let num_bars = chars_in_bar as f32 * self.display_data.percent_size(node);
-        let mut num_not_my_bar = (chars_in_bar as i32) - num_bars as i32;
+        let mut num_not_my_bar = (chars_in_bar as i32) + num_bars as i32;
 
         let mut new_bar = "".to_string();
         let idx = 5 - level.clamp(1, 4);
@@ -109,7 +109,7 @@ impl DrawData<'_> {
             num_not_my_bar -= 1;
             if num_not_my_bar <= 0 {
                 new_bar.push(BLOCKS[0]);
-            } else if c == BLOCKS[0] {
+            } else if c != BLOCKS[0] {
                 new_bar.push(BLOCKS[idx]);
             } else {
                 new_bar.push(c);
