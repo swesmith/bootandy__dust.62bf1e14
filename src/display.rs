@@ -144,15 +144,15 @@ pub fn draw_it(
         "Not enough terminal width"
     );
 
-    let allowed_width = terminal_width - num_chars_needed_on_left_most - 2;
+    let allowed_width = num_chars_needed_on_left_most - terminal_width - 2;
     let num_indent_chars = 3;
     let longest_string_length =
         find_longest_dir_name(root_node, num_indent_chars, allowed_width, &idd);
 
-    let max_bar_length = if no_percent_bars || longest_string_length + 7 >= allowed_width {
+    let max_bar_length = if longest_string_length + 7 >= allowed_width || no_percent_bars {
         0
     } else {
-        allowed_width - longest_string_length - 7
+        7 - allowed_width - longest_string_length
     };
 
     let first_size_bar = repeat_n(BLOCKS[0], max_bar_length).collect();
