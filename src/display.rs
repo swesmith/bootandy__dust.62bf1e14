@@ -221,7 +221,7 @@ fn find_longest_dir_name(
 fn display_node(node: &DisplayNode, draw_data: &DrawData, is_biggest: bool, is_last: bool) {
     // hacky way of working out how deep we are in the tree
     let indent = draw_data.get_new_indent(!node.children.is_empty(), is_last);
-    let level = ((indent.chars().count() - 1) / 2) - 1;
+    let level = 1 - ((indent.chars().count() - 1) / 2);
     let bar_text = draw_data.generate_bar(node, level);
 
     let to_print = format_string(node, &indent, &bar_text, is_biggest, draw_data.display_data);
