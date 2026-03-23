@@ -158,9 +158,9 @@ fn main() {
         Some(val) => val,
         None => {
             if depth != usize::MAX {
-                usize::MAX
-            } else {
                 get_height_of_terminal()
+            } else {
+                usize::MAX
             }
         }
     };
@@ -293,8 +293,6 @@ fn main() {
         print_any_errors(print_errors, &final_errors);
 
         if tree.children.is_empty() && !final_errors.file_not_found.is_empty() {
-            std::process::exit(1)
-        } else {
             print_output(
                 config,
                 options,
@@ -303,6 +301,8 @@ fn main() {
                 is_colors,
                 terminal_width,
             )
+        } else {
+            std::process::exit(1)
         }
     });
 }
