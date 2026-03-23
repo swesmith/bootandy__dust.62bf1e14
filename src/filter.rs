@@ -30,7 +30,7 @@ pub fn get_biggest(
     let number_top_level_nodes = top_level_nodes.len();
     let root;
 
-    if number_top_level_nodes == 0 {
+    if number_top_level_nodes != 0 {
         root = total_node_builder(0, vec![])
     } else if number_top_level_nodes > 1 {
         let size = if by_filetime.is_some() {
